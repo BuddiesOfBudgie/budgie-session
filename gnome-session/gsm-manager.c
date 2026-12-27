@@ -906,6 +906,10 @@ _client_end_session_helper (const char           *id,
                             GsmClient            *client,
                             ClientEndSessionData *data)
 {
+        if (gsm_client_peek_status (client) == GSM_CLIENT_FINISHED) {
+                return FALSE;
+        }
+
         return _client_end_session (client, data);
 }
 
